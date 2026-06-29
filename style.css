@@ -1,0 +1,377 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #153677, #4e085f);
+    padding: 10px;
+}
+
+.todo-app {
+    width: 90%;
+    max-width: 850px;
+    min-height: 500px;
+    background: #fff;
+    margin: 70px auto 20px;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.todo-app h2 img {
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 18px 10px;
+    font-size: 16px;
+    font-weight: 14px;
+}
+
+.task-content{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: calc(100% - 90px);
+    overflow-wrap: break-word;
+}
+.task-text{
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+.due-info{
+    color: #777;
+    font-size: 13px;
+}
+#due-date,
+#due-time{
+    border: none;
+    outline: none;
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+#priority-select {
+    border: none;
+    outline: none;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+button {
+    border: none;
+    outline: none;
+    padding: 18px 24px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.search-box {
+    margin-bottom: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    outline: none;
+    background: #edeef0;
+    border-radius: 30px;
+    font-size: 16px;
+}
+.filter-tabs{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.tab{
+    background: #edeef0;
+    color: #555;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    margin-left: 0;
+}
+.tab:hover{
+    background: #dde0e5;
+}
+.tab.active{
+    background: #002765;
+    color: #fff;
+}
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 15px 100px 15px 60px;
+    cursor: pointer;
+    position: relative;
+    min-height: 80px;
+    border-radius: 10px;
+    transition: background 0.15s;
+}
+ul li:hover{
+    background: #f7f8fa;
+}
+ul li::before {
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-image: url(images/unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top: 18px;
+    left: 8px;
+
+}
+
+ul li.checked {
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+ul li.checked::before {
+    background-image: url(images/checked.png);
+}
+ul li.overdue:not(.checked) .due-info{
+    color: #e53935;
+    font-weight: 600;
+}
+ul li.overdue:not(.checked)::after {
+    content: '⚠ Overdue';
+    position: absolute;
+    top: 18px;
+    right: 110px;
+    font-size: 11px;
+    color: #e53935;
+    background: #fdecea;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+ul li i {
+    position: absolute;
+    right: 50px;
+    top: 20px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: calc(100% - 90px);
+    overflow-wrap: break-word;
+}
+ 
+.task-text {
+    font-size: 16px;
+}
+ 
+.due-info {
+    color: #777;
+    font-size: 13px;
+}
+
+.priority-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-top: 4px;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+ 
+.priority-badge.high {
+    background: #fdecea;
+    color: #c0392b;
+}
+ 
+.priority-badge.medium {
+    background: #fff8e1;
+    color: #f39c12;
+}
+ 
+.priority-badge.low {
+    background: #e8f5e9;
+    color: #27ae60;
+}
+.delete-btn {
+    position: absolute;
+    right: 15px;
+    top: 18px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    line-height: 30px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+ 
+ul li .delete-btn:hover {
+    background: #edeef0;
+}
+ 
+ul li .edit-btn {
+    position: absolute;
+    right: 50px;
+    top: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px 6px;
+}
+ 
+ul li .edit-btn:hover {
+    background: #edeef0;
+}
+#empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 0 20px;
+    color: #aaa;
+}
+ 
+#empty-state span {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 10px;
+}
+ 
+#empty-state p {
+    font-size: 18px;
+    font-weight: 600;
+    color: #999;
+    background: none;
+    padding: 0;
+}
+ 
+#empty-state small {
+    font-size: 14px;
+}
+.task-stats {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-stats p {
+    background: #edeef0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #002765;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+}
+
+.actions{
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+#clear-all{
+    background: #dc3545;
+    padding: 14px 35px;
+    font-size: 16px;
+    margin-left: 0;
+}
+#clear-all:hover{
+    background: #ad3440;
+}
+
+@media (max-width: 600px) {
+    .todo-app {
+        width: 95%;
+        padding: 25px 20px;
+        min-height: 400px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 15px;
+        background: transparent;
+        padding-left: 0;
+    }
+
+    input,
+    #due-date,
+    #due-time,
+    #priority-select {
+        width: 100%;
+        background: #edeef0;
+        border-radius: 20px;
+        padding: 14px 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .task-stats {
+        flex-direction: column;
+    }
+    .filter-tabs{
+        gap: 6px;
+    }
+    .tab{
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+    ul li.overdue:not(.checked)::after{
+        display: none;
+    }
+}

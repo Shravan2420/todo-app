@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="todo-app">
+            <h2>To-Do List <img src="/images/icon.png" alt=""></h2>
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Add your text">
+                <input type="date" id="due-date">
+                <input type="time" id="due-time">
+                <select id="priority-select">
+                    <option value="low">🟢 Low</option>
+                    <option value="medium" selected>🟡 Medium</option>
+                    <option value="high">🔴 High</option>
+                </select>
+                <button onclick="addTask()">Add</button>
+            </div>
+            <!-- search the task -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Search tasks...">
+            </div>
+            <div class="filter-tabs">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="active">Active</button>
+                <button class="tab" data-filter="completed">Completed</button>
+                <button class="tab" data-filter="high">🔴 High</button>
+                <button class="tab" data-filter="medium">🟡 Medium</button>
+                <button class="tab" data-filter="low">🟢 Low</button>
+            </div>
+
+            <ul id="list-container">
+
+            </ul>
+            <div id="empty-state">
+                <span>🎉</span>
+                <p>No tasks here!</p>
+                <small>Add a task above to get started.</small>
+            </div>
+
+            <!-- total tasks -->
+            <div class="task-stats">
+                <p>Total Tasks: <span id="total-tasks">0</span></p>
+                <p>Completed: <span id="completed-tasks">0</span></p>
+                <p>Remaining: <span id="remaining-tasks">0</span></p>
+            </div>
+            <div class="actions">
+                <button id="clear-all">Clear All</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+
+</html>
